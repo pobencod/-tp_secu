@@ -1,0 +1,102 @@
+/* ==========================================================
+  assets/style.css — Thème de la page de connexion
+  Bootstrap 5 fournit la base ; ce fichier ajoute l'identité
+  visuelle (couleurs, fond, encadré de requête SQL).
+  ========================================================== */
+
+/* 1. Variables de couleur (à personnaliser) */
+:root {
+  --principale: #2b5cab; /* bleu : version sécurisée */
+  --fond-debut: #1e3c72;
+  --fond-fin: #2a5298;
+  --danger: #b23a3a; /* rouge : version vulnérable */
+  --danger-debut: #6d1a1a;
+  --danger-fin: #b23a3a;
+  --rayon: 1rem;
+}
+
+/* 2. Page : fond dégradé et carte centrée verticalement */
+body.page-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--fond-debut), var(--fond-fin));
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 3. Carte de connexion */
+.carte-login {
+  width: 100%;
+  max-width: 440px;
+  border: 0;
+  border-radius: var(--rayon);
+  animation: apparition 0.4s ease-out;
+}
+
+/* 4. Pastille ronde avec l'icône (cadenas / bouclier) */
+.logo-login {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  color: #fff;
+  background: var(--principale);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* 5. Champs et bouton aux couleurs du thème */
+.form-control:focus {
+  border-color: var(--principale);
+  box-shadow: 0 0 0 0.2rem rgba(43, 92, 171, 0.25);
+}
+
+.btn-principal {
+  color: #fff;
+  background: var(--principale);
+  border-color: var(--principale);
+  font-weight: 600;
+}
+
+.btn-principal:hover,
+.btn-principal:focus {
+  color: #fff;
+  filter: brightness(1.1);
+}
+
+/* 6. Encadré « requête envoyée à MySQL » (outil pédagogique) */
+.requete-sql {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #1e1e2e;
+  color: #a6e3a1;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 7. Thème rouge pour la version VULNÉRABLE */
+body.version-vulnerable {
+  background: linear-gradient(135deg, var(--danger-debut), var(--danger-fin));
+}
+
+body.version-vulnerable .logo-login,
+body.version-vulnerable .btn-principal {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+body.version-vulnerable .form-control:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 0.2rem rgba(178, 58, 58, 0.25);
+}
+
+/* 8. Petite animation d'apparition de la carte */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
